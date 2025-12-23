@@ -297,14 +297,10 @@ export default function PeriodicTablePuzzle() {
       <GameCompletionPopup
         isOpen={showCompletion}
         isFullscreen={isFullscreen}
-        onExitFullscreen={() => setIsFullscreen(false)}
         onPlayAgain={handleRetry}
-        onExit={() => navigate("/student/chemistry")}
-        title="Perfect Arrangement! 🎉"
-        message={`You correctly placed all ${gameState.score} elements!`}
-        score={gameState.score}
-        maxScore={gameState.elements.length}
-        concept="You learned the organization and patterns of the periodic table!"
+        onExitFullscreen={() => setIsFullscreen(false)}
+        onBackToGames={() => navigate("/student/chemistry")}
+        learningOutcome={`You correctly placed all ${gameState.score} elements! You learned the organization and patterns of the periodic table!`}
       />
 
       <div className="min-h-screen bg-gradient-to-br from-background to-secondary/5 p-4">
