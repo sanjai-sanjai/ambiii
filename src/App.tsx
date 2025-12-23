@@ -163,9 +163,29 @@ const App = () => (
                     <ChemistryPage />
                   </ProtectedRoute>
                 } />
-                <Route path="/student/chemistry/lab" element={
+                <Route path="/student/chemistry/property-puzzle" element={
                   <ProtectedRoute allowedRoles={["student"]}>
-                    <ChemistryLab />
+                    <PropertyPuzzle />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/molecule-builder" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <MoleculeBuilder />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/periodic-table" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <PeriodicTablePuzzle />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/reaction-detective" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <ReactionDetective />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/equation-builder" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <EquationBuilder />
                   </ProtectedRoute>
                 } />
                 <Route path="/student/biology" element={
