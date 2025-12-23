@@ -290,6 +290,7 @@ export default function PropertyPuzzle() {
           setShowIntro(false);
           setGameStarted(true);
         }}
+        onGoBack={() => navigate("/student/chemistry")}
         conceptName="Property Puzzle"
         whatYouWillUnderstand="Different materials have different properties that make them perfect for different uses. Understanding these properties helps us choose the right material for the job."
         gameSteps={[
