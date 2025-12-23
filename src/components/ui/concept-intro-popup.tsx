@@ -21,11 +21,16 @@ export function ConceptIntroPopup({
   gameSteps,
   successMeaning,
   icon,
+  onGoBack,
 }: ConceptIntroPopupProps) {
   const navigate = useNavigate();
 
   const handleGoBack = () => {
-    navigate("/student/biology");
+    if (onGoBack) {
+      onGoBack();
+    } else {
+      navigate("/student/biology");
+    }
   };
 
   return (
