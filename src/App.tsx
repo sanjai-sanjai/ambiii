@@ -53,7 +53,11 @@ const VoltageTrap = lazy(() => import("./pages/student/games/VoltageTrap"));
 const ForceBalance = lazy(() => import("./pages/student/games/ForceBalance"));
 const WaveRider = lazy(() => import("./pages/student/games/WaveRider"));
 const GravityDrop = lazy(() => import("./pages/student/games/GravityDrop"));
-const ChemistryLab = lazy(() => import("./pages/student/games/ChemistryLab"));
+const PropertyPuzzle = lazy(() => import("./pages/student/games/PropertyPuzzle"));
+const MoleculeBuilder = lazy(() => import("./pages/student/games/MoleculeBuilder"));
+const PeriodicTablePuzzle = lazy(() => import("./pages/student/games/PeriodicTablePuzzle"));
+const ReactionDetective = lazy(() => import("./pages/student/games/ReactionDetective"));
+const EquationBuilder = lazy(() => import("./pages/student/games/EquationBuilder"));
 const BiologyExplorer = lazy(() => import("./pages/student/games/BiologyExplorer"));
 const FoodChainHunter = lazy(() => import("./pages/student/games/FoodChainHunter"));
 const SproutHelp = lazy(() => import("./pages/student/games/SproutHelp"));
@@ -159,9 +163,29 @@ const App = () => (
                     <ChemistryPage />
                   </ProtectedRoute>
                 } />
-                <Route path="/student/chemistry/lab" element={
+                <Route path="/student/chemistry/property-puzzle" element={
                   <ProtectedRoute allowedRoles={["student"]}>
-                    <ChemistryLab />
+                    <PropertyPuzzle />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/molecule-builder" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <MoleculeBuilder />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/periodic-table" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <PeriodicTablePuzzle />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/reaction-detective" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <ReactionDetective />
+                  </ProtectedRoute>
+                } />
+                <Route path="/student/chemistry/equation-builder" element={
+                  <ProtectedRoute allowedRoles={["student"]}>
+                    <EquationBuilder />
                   </ProtectedRoute>
                 } />
                 <Route path="/student/biology" element={
