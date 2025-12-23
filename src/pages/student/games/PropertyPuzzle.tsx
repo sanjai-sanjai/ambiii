@@ -304,14 +304,10 @@ export default function PropertyPuzzle() {
       <GameCompletionPopup
         isOpen={showCompletion}
         isFullscreen={isFullscreen}
-        onExitFullscreen={() => setIsFullscreen(false)}
         onPlayAgain={handleRetry}
-        onExit={() => navigate("/student/chemistry")}
-        title="Amazing Work! 🎉"
-        message={`You matched ${gameState.score} out of ${SCENARIOS.length} scenarios correctly!`}
-        score={gameState.score}
-        maxScore={SCENARIOS.length}
-        concept="You learned how to match materials to their real-world uses based on properties!"
+        onExitFullscreen={() => setIsFullscreen(false)}
+        onBackToGames={() => navigate("/student/chemistry")}
+        learningOutcome={`You matched ${gameState.score} out of ${SCENARIOS.length} scenarios correctly! You learned how to match materials to their real-world uses based on properties!`}
       />
 
       <div className="min-h-screen bg-gradient-to-br from-background to-secondary/5 p-4">
