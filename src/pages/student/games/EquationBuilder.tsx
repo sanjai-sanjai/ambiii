@@ -79,6 +79,7 @@ interface GameState {
   rightAtoms: AtomBlock[];
   isBalanced: boolean;
   feedback: string;
+  showBalanceLabel: boolean;
 }
 
 export default function EquationBuilder() {
@@ -94,6 +95,7 @@ export default function EquationBuilder() {
     rightAtoms: [],
     isBalanced: false,
     feedback: "",
+    showBalanceLabel: false,
   });
 
   const currentEquation = EQUATIONS[gameState.currentEquationIndex];
@@ -101,7 +103,7 @@ export default function EquationBuilder() {
   // Check if equation is balanced
   useEffect(() => {
     if (gameState.leftAtoms.length === 0 && gameState.rightAtoms.length === 0) {
-      setGameState((prev) => ({ ...prev, isBalanced: false }));
+      setGameState((prev) => ({ ...prev, isBalanced: false, showBalanceLabel: false }));
       return;
     }
 
@@ -127,6 +129,7 @@ export default function EquationBuilder() {
         setGameState((prev) => ({
           ...prev,
           isBalanced: true,
+          showBalanceLabel: true,
           feedback: "Perfect balance! ⚖️",
           score: prev.score + 1,
         }));
@@ -139,15 +142,16 @@ export default function EquationBuilder() {
               leftAtoms: [],
               rightAtoms: [],
               isBalanced: false,
+              showBalanceLabel: false,
               feedback: "",
             }));
           } else {
             setShowCompletion(true);
           }
-        }, 1500);
+        }, 2000);
       }
     } else {
-      setGameState((prev) => ({ ...prev, isBalanced: false }));
+      setGameState((prev) => ({ ...prev, isBalanced: false, showBalanceLabel: false }));
     }
   }, [gameState.leftAtoms, gameState.rightAtoms, gameState.isBalanced, gameState.currentEquationIndex]);
 
@@ -198,6 +202,7 @@ export default function EquationBuilder() {
       leftAtoms: [],
       rightAtoms: [],
       isBalanced: false,
+      showBalanceLabel: false,
       feedback: "",
     }));
   };
@@ -210,6 +215,7 @@ export default function EquationBuilder() {
       rightAtoms: [],
       isBalanced: false,
       feedback: "",
+      showBalanceLabel: false,
     });
     setShowCompletion(false);
   };
@@ -220,6 +226,37 @@ export default function EquationBuilder() {
 
   const gameView = (
     <div className={`${isFullscreen ? "fixed inset-0 z-50 bg-background" : ""} flex flex-col`}>
+      <style>{`
+        @keyframes balance-glow {
+          0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.4), inset 0 0 20px rgba(34, 197, 94, 0.2); }
+          50% { box-shadow: 0 0 40px rgba(34, 197, 94, 0.6), inset 0 0 30px rgba(34, 197, 94, 0.3); }
+        }
+        @keyframes balance-label-fade-in {
+          0% { opacity: 0; transform: scale(0.9) translateY(-10px); }
+          100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes atom-settle {
+          0% { opacity: 0; transform: translateY(-20px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes atom-pulse {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.1); }
+        }
+        .balance-glow {
+          animation: balance-glow 2s ease-in-out infinite;
+        }
+        .balance-label {
+          animation: balance-label-fade-in 0.6s ease-out forwards;
+        }
+        .atom-settle {
+          animation: atom-settle 0.4s ease-out forwards;
+        }
+        .atom-pulse {
+          animation: atom-pulse 0.5s ease-in-out;
+        }
+      `}</style>
+
       <div className={`${isFullscreen ? "h-screen" : "h-[700px]"} flex flex-col overflow-auto`}>
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-border/50">
@@ -248,22 +285,48 @@ export default function EquationBuilder() {
         </div>
 
         <div className="flex-1 p-6 overflow-auto flex flex-col gap-6">
+          {/* Balance Confirmation Label */}
+          {gameState.showBalanceLabel && (
+            <div className="flex justify-center">
+              <div className="balance-label flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/20 border-2 border-green-500 text-green-600 font-bold">
+                <span>✅</span>
+                <span>Balanced Equation!</span>
+              </div>
+            </div>
+          )}
+
           {/* Balance Scale */}
-          <div className="flex flex-col items-center gap-4">
+          <div
+            className={`flex flex-col items-center gap-4 ${
+              gameState.isBalanced ? "balance-glow rounded-2xl p-4" : ""
+            }`}
+          >
             <div className="relative w-full h-32 flex items-end justify-center">
               {/* Scale Beam */}
-              <div className="absolute w-48 h-2 bg-muted rounded-full" style={{ transform: `rotate(${scalePosition * 0.5}deg)` }} />
+              <div
+                className={`absolute w-48 h-2 rounded-full transition-all ${
+                  gameState.isBalanced ? "bg-green-500" : "bg-muted"
+                }`}
+                style={{ transform: `rotate(${scalePosition * 0.5}deg)` }}
+              />
 
               {/* Left Pan */}
               <div
-                className="absolute left-8 bottom-2 w-20 h-12 bg-muted rounded-lg border-2 border-border flex flex-wrap gap-1 items-center justify-center overflow-hidden"
+                className={`absolute left-8 bottom-2 w-20 h-12 rounded-lg border-2 flex flex-wrap gap-1 items-center justify-center overflow-hidden transition-all ${
+                  gameState.isBalanced
+                    ? "bg-green-500/20 border-green-500"
+                    : "bg-muted border-border"
+                }`}
                 style={{ transform: `translateY(${scalePosition * 0.3}px)` }}
               >
-                {gameState.leftAtoms.map((atom) => (
+                {gameState.leftAtoms.map((atom, index) => (
                   <div
                     key={atom.id}
                     onClick={() => handleRemoveAtom(atom.id, "left")}
-                    className="cursor-pointer hover:scale-110 transition-transform text-lg"
+                    className={`cursor-pointer hover:scale-110 transition-transform text-lg ${
+                      gameState.isBalanced ? "atom-pulse" : ""
+                    }`}
+                    style={gameState.isBalanced ? { animationDelay: `${index * 0.1}s` } : {}}
                     title="Click to remove"
                   >
                     {atom.emoji}
@@ -272,18 +335,31 @@ export default function EquationBuilder() {
               </div>
 
               {/* Center Fulcrum */}
-              <div className="absolute w-8 h-12 bg-gradient-to-b from-muted to-muted/50 rounded-b-lg border-2 border-border" />
+              <div
+                className={`absolute w-8 h-12 rounded-b-lg border-2 transition-all ${
+                  gameState.isBalanced
+                    ? "bg-gradient-to-b from-green-500/30 to-green-500/10 border-green-500"
+                    : "bg-gradient-to-b from-muted to-muted/50 border-border"
+                }`}
+              />
 
               {/* Right Pan */}
               <div
-                className="absolute right-8 bottom-2 w-20 h-12 bg-muted rounded-lg border-2 border-border flex flex-wrap gap-1 items-center justify-center overflow-hidden"
+                className={`absolute right-8 bottom-2 w-20 h-12 rounded-lg border-2 flex flex-wrap gap-1 items-center justify-center overflow-hidden transition-all ${
+                  gameState.isBalanced
+                    ? "bg-green-500/20 border-green-500"
+                    : "bg-muted border-border"
+                }`}
                 style={{ transform: `translateY(${-scalePosition * 0.3}px)` }}
               >
-                {gameState.rightAtoms.map((atom) => (
+                {gameState.rightAtoms.map((atom, index) => (
                   <div
                     key={atom.id}
                     onClick={() => handleRemoveAtom(atom.id, "right")}
-                    className="cursor-pointer hover:scale-110 transition-transform text-lg"
+                    className={`cursor-pointer hover:scale-110 transition-transform text-lg ${
+                      gameState.isBalanced ? "atom-pulse" : ""
+                    }`}
+                    style={gameState.isBalanced ? { animationDelay: `${index * 0.1}s` } : {}}
                     title="Click to remove"
                   >
                     {atom.emoji}
@@ -295,16 +371,19 @@ export default function EquationBuilder() {
             {/* Balance Status */}
             <div className="text-center">
               {gameState.isBalanced ? (
-                <p className="text-xl font-bold text-secondary animate-pulse">⚖️ Perfectly Balanced!</p>
+                <div className="space-y-2">
+                  <p className="text-2xl">✨</p>
+                  <p className="text-sm font-semibold text-green-600">Atoms are now equal on both sides</p>
+                </div>
               ) : (
                 <p className="text-sm text-muted-foreground">
-                  Left: {leftCount} atoms | Right: {rightCount} atoms
+                  Left: <span className="font-bold">{leftCount}</span> atoms | Right: <span className="font-bold">{rightCount}</span> atoms
                 </p>
               )}
             </div>
           </div>
 
-          {gameState.feedback && (
+          {gameState.feedback && !gameState.isBalanced && (
             <div className="p-3 text-center rounded-lg bg-secondary/10 border-2 border-secondary">
               <p className="font-semibold text-secondary">{gameState.feedback}</p>
             </div>
