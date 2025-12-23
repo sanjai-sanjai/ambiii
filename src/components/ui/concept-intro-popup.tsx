@@ -10,6 +10,7 @@ export interface ConceptIntroPopupProps {
   gameSteps: string[];
   successMeaning: string;
   icon?: React.ReactNode;
+  onGoBack?: () => void;
 }
 
 export function ConceptIntroPopup({
