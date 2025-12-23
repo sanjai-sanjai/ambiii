@@ -318,6 +318,7 @@ export default function MoleculeBuilder() {
           setShowIntro(false);
           setGameStarted(true);
         }}
+        onGoBack={() => navigate("/student/chemistry")}
         conceptName="Molecule Builder"
         whatYouWillUnderstand="Atoms bond together to create stable molecules. Each atom wants to bond a certain number of times - when they're all bonded correctly, the molecule is stable and happy!"
         gameSteps={[
