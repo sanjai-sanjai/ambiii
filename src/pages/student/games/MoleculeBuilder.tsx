@@ -332,14 +332,10 @@ export default function MoleculeBuilder() {
       <GameCompletionPopup
         isOpen={showCompletion}
         isFullscreen={isFullscreen}
-        onExitFullscreen={() => setIsFullscreen(false)}
         onPlayAgain={handleRetry}
-        onExit={() => navigate("/student/chemistry")}
-        title="Brilliant Scientist! 🧪"
-        message={`You built ${gameState.score} molecules successfully!`}
-        score={gameState.score}
-        maxScore={CHALLENGES.length}
-        concept="You learned how atoms bond together to create stable molecules!"
+        onExitFullscreen={() => setIsFullscreen(false)}
+        onBackToGames={() => navigate("/student/chemistry")}
+        learningOutcome={`You built ${gameState.score} molecules successfully! You learned how atoms bond together to create stable molecules!`}
       />
 
       <div className="min-h-screen bg-gradient-to-br from-background to-secondary/5 p-4">
