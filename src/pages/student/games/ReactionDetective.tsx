@@ -356,14 +356,10 @@ export default function ReactionDetective() {
       <GameCompletionPopup
         isOpen={showCompletion}
         isFullscreen={isFullscreen}
-        onExitFullscreen={() => setIsFullscreen(false)}
         onPlayAgain={handleRetry}
-        onExit={() => navigate("/student/chemistry")}
-        title="Detective on Duty! 🔍"
-        message={`You correctly identified ${gameState.score} chemical reactions!`}
-        score={gameState.score}
-        maxScore={REACTIONS.length}
-        concept="You learned to identify chemical reactions by observable changes!"
+        onExitFullscreen={() => setIsFullscreen(false)}
+        onBackToGames={() => navigate("/student/chemistry")}
+        learningOutcome={`You correctly identified ${gameState.score} chemical reactions! You learned to identify chemical reactions by observable changes!`}
       />
 
       <div className="min-h-screen bg-gradient-to-br from-background to-secondary/5 p-4">
