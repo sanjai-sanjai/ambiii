@@ -342,6 +342,7 @@ export default function ReactionDetective() {
           setShowIntro(false);
           setGameStarted(true);
         }}
+        onGoBack={() => navigate("/student/chemistry")}
         conceptName="Reaction Detective"
         whatYouWillUnderstand="Chemical reactions aren't just about formulas - they're about what you can see! Color changes, bubbles, heat, and light are all signs that a chemical reaction is happening. Scientists identify reactions by observing these changes."
         gameSteps={[
