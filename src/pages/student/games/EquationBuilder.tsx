@@ -411,6 +411,7 @@ export default function EquationBuilder() {
           setShowIntro(false);
           setGameStarted(true);
         }}
+        onGoBack={() => navigate("/student/chemistry")}
         conceptName="Equation Builder"
         whatYouWillUnderstand="Chemical equations must be balanced - the same number of atoms must appear on both sides. Atoms are never created or destroyed in a reaction, they just rearrange. You'll balance equations by counting atoms and adjusting the numbers."
         gameSteps={[
