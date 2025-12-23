@@ -283,6 +283,7 @@ export default function PeriodicTablePuzzle() {
           setShowIntro(false);
           setGameStarted(true);
         }}
+        onGoBack={() => navigate("/student/chemistry")}
         conceptName="Periodic Table Puzzle"
         whatYouWillUnderstand="The periodic table is organized by patterns. Elements in the same column behave similarly, and elements in the same row share certain properties. These patterns help scientists understand and predict how elements will behave!"
         gameSteps={[
