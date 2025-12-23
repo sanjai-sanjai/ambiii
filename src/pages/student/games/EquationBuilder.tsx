@@ -425,14 +425,10 @@ export default function EquationBuilder() {
       <GameCompletionPopup
         isOpen={showCompletion}
         isFullscreen={isFullscreen}
-        onExitFullscreen={() => setIsFullscreen(false)}
         onPlayAgain={handleRetry}
-        onExit={() => navigate("/student/chemistry")}
-        title="Perfectly Balanced! 🎉"
-        message={`You correctly balanced ${gameState.score} equations!`}
-        score={gameState.score}
-        maxScore={EQUATIONS.length}
-        concept="You learned to balance chemical equations and understand atom conservation!"
+        onExitFullscreen={() => setIsFullscreen(false)}
+        onBackToGames={() => navigate("/student/chemistry")}
+        learningOutcome={`You correctly balanced ${gameState.score} equations! You learned to balance chemical equations and understand atom conservation!`}
       />
 
       <div className="min-h-screen bg-gradient-to-br from-background to-secondary/5 p-4">
